@@ -19,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet">
   </noscript>
-  <style>
+ <style>
     :root {
       --bg-page: #f7f3eb;
       --bg-surface: #ffffff;
@@ -344,7 +344,7 @@
       }
     }
 
-    /* Primeira tela: regras de styles.css aplicadas ao que aparece sem rolar (320–1920px) ====
+    /* ==== Primeira tela: regras de styles.css aplicadas ao que aparece sem rolar (320–1920px) ====
        Ficam aqui para a página não "pular" quando o styles.css (assíncrono) terminar de carregar.
        Valem os mesmos valores do arquivo externo; ao alterar uma regra, altere nos dois lugares. */
 
@@ -360,6 +360,11 @@
       --tint-brand: #f4e6e8;
       --ok-bg: #e6f1ea;
       --ok-text: #17352a;
+      --status-online: #5ca377;
+      --gold-soft: #e5c890;
+      --line-dark-strong: #5a5047;
+      --on-green-soft: #dfe9e2;
+      --danger: #b3261e;
       --shadow-sm: 0 1px 2px rgba(22, 20, 18, .06), 0 1px 1px rgba(22, 20, 18, .04);
       --shadow-md: 0 10px 28px -10px rgba(22, 20, 18, .28);
       --ease: cubic-bezier(.2, .6, .2, 1);
@@ -463,7 +468,7 @@
       width: .6rem;
       height: .6rem;
       border-radius: 50%;
-      background: #5ca377;
+      background: var(--status-online);
     }
 
     .status-indicador::after {
@@ -558,12 +563,12 @@
     .cadastro-lateral {
       padding: 2rem;
       background: var(--brand-secondary);
-      color: #f7f3eb;
+      color: var(--bg-page);
       border-radius: var(--radius-lg);
     }
 
     .cadastro-lateral .chapeu {
-      color: #e5c890;
+      color: var(--gold-soft);
     }
 
     .cadastro-lateral h2 {
@@ -571,7 +576,7 @@
     }
 
     .cadastro-lateral .texto-claro-suave {
-      color: #dfe9e2;
+      color: var(--on-green-soft);
     }
 
     .lista-beneficios {
@@ -600,7 +605,7 @@
       height: 1.3rem;
       margin-top: .1rem;
       border-radius: 50%;
-      background: #e5c890;
+      background: var(--gold-soft);
       color: #161412;
       font-size: .75rem;
       font-weight: 700;
