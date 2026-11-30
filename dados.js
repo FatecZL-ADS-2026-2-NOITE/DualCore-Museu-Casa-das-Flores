@@ -32,7 +32,7 @@ window.OBRAS_VITRINE = [
     alt: "Cartaz oficial da exposição 20 Mil Léguas Submarinas na Casa das Rosas",
     credito: "casadasrosas.org.br • Em Cartaz",
     direitos: "Divulgação institucional autorizada",
-    visita: "Salas expositivas • Entrada gratuita",
+    visita: "Salas expositivas • Ter a sáb, 10h às 22h; dom. e feriados, 10h às 18h • Entrada gratuita",
     destaqueHome: true,
     destaqueSpotlight: true,
     ficha: {
@@ -48,16 +48,16 @@ window.OBRAS_VITRINE = [
     categoriaLabel: "Acervo Haroldo",
     codigo: "ACERVO • BIBLIOTECA HAROLDO",
     titulo: "Biblioteca Haroldo de Campos",
-    resumo: "O acervo do poeta e tradutor, preservado no Espaço Haroldo de Campos de Poesia e Literatura.",
+    resumo: "O acervo bibliográfico do poeta e tradutor, hoje em reserva técnica em Barueri, com acesso presencial limitado.",
     imagem: "assets/images/oficial/cr-biblioteca-haroldo.webp",
     alt: "Estantes com livros da Biblioteca Haroldo de Campos na Casa das Rosas",
     credito: "Acervo Casa das Rosas",
     direitos: "Imagem institucional",
-    visita: "Espaço Haroldo de Campos • Entrada gratuita",
+    visita: "Acervo em reserva técnica (Barueri) • Acesso presencial limitado",
     destaqueHome: true,
     ficha: {
       tag: "Acervo • Biblioteca Haroldo",
-      descricao: "A Casa das Rosas é dedicada à poesia, à literatura e à memória cultural e preserva o acervo de Haroldo de Campos no Espaço Haroldo de Campos de Poesia e Literatura.",
+      descricao: "A Casa das Rosas é dedicada à poesia, à literatura e à memória cultural e difunde o acervo bibliográfico de Haroldo de Campos: livros, periódicos, documentos e objetos. O acervo está em reserva técnica em Barueri, o que limita o acesso presencial; parte dele já foi digitalizada.",
       audio: "Audiodescrição da biblioteca e de suas estantes.",
       direitosCompletos: "Imagem do acervo da Casa das Rosas. Uso institucional."
     }
@@ -148,7 +148,7 @@ window.OBRAS_VITRINE = [
     categoriaLabel: "Saraus & Áudio",
     codigo: "SARAUS • PROGRAMAÇÃO",
     titulo: "Saraus e leituras em áudio",
-    resumo: "Espaço para leituras de poesia e conteúdo em áudio. Texto provisório: ajustar com a programação real.",
+    resumo: "Gravações de saraus, palestras e leituras da Casa das Rosas, hoje espalhadas pelas redes sociais do museu.",
     imagem: "assets/images/oficial/cr-saraus.webp",
     alt: "Pessoas reunidas em um sarau de poesia no jardim da Casa das Rosas",
     credito: "Acervo Casa das Rosas",
@@ -156,7 +156,7 @@ window.OBRAS_VITRINE = [
     visita: "Consulte a programação • Entrada gratuita",
     ficha: {
       tag: "Saraus & Áudio",
-      descricao: "Texto provisório: descrever aqui os saraus e as leituras em áudio conforme a programação real da Casa das Rosas.",
+      descricao: "A Casa das Rosas tem gravações de saraus, palestras e leituras, hoje espalhadas pelas redes sociais. Reunir esse material em um ponto único é uma das propostas do projeto.",
       audio: "Audiodescrição a definir.",
       direitosCompletos: "Direitos a confirmar com a instituição."
     }
