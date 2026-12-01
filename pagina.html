@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como fizemos — Processo do Projeto | Casa das Rosas</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b2635'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23ffffff'%3ECR%3C/text%3E%3C/svg%3E">
+  <meta name="description"
+    content="Como o site da Casa das Rosas foi feito: cliente, problema, entrevista pelo WhatsApp, requisitos principais e o time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <style>
+    :root {
+      --bg-page: #f7f3eb;
+      --bg-surface: #ffffff;
+      --bg-muted: #ede5d8;
+      --bg-dark: #161412;
+      --text-primary: #161412;
+      --text-secondary: #4a433c;
+      --text-on-dark: #f7f3eb;
+      --brand-primary: #8b2635;
+      --brand-primary-hover: #6c1a26;
+      --brand-secondary: #244736;
+      --brand-accent: #c59b38;
+      --border-color: #d8cebe;
+      --border-strong: #161412;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --container-max: 1180px
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: .75rem 1rem;
+      z-index: 1000
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem
+    }
+
+    .barra-topo {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      font-size: .84rem;
+      padding: .55rem 0;
+      border-bottom: 1px solid #2f2a26
+    }
+
+    .barra-topo .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      align-items: center
+    }
+
+    .cabecalho {
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    .cabecalho-conteudo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      text-decoration: none;
+      color: var(--text-primary)
+    }
+
+    .marca-sigla {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem
+    }
+
+    .marca-texto {
+      display: flex;
+      flex-direction: column
+    }
+
+    .marca-titulo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1
+    }
+
+    .marca-subtitulo {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .09em
+    }
+
+    .navegacao {
+      display: none
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: .45rem
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .5rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500
+    }
+
+    .nav-link[aria-current="page"] {
+      background: var(--brand-primary);
+      color: #fff;
+      font-weight: 600
+    }
+
+    .hero {
+      padding: 3.5rem 0;
+      background: linear-gradient(180deg, #efe7da 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--border-color)
+    }
+
+    .chapeu {
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--brand-primary);
+      margin-bottom: .75rem
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin: 0 0 1.15rem
+    }
+
+    .texto-destaque {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 62ch
+    }
+
+    .controles-acessibilidade {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem
+    }
+
+    .btn-acessibilidade {
+      background: #2c2723;
+      color: #f7f3eb;
+      border: 1px solid #4d453e;
+      border-radius: 4px;
+      padding: .2rem .55rem;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      font-weight: 600
+    }
+
+    @media(min-width:768px) {
+      .btn-menu {
+        display: none
+      }
+
+      .navegacao {
+        display: block
+      }
+    }
+
+    /* ----- Ajustes por largura: primeira tela (cabeçalho e hero) ----------------
+       Ficam no CSS crítico porque alteram o que o visitante vê antes do
+       styles.css chegar. Se estivessem só no arquivo externo, o topo da página
+       "pularia" de tamanho quando ele terminasse de carregar. */
+
+    /* Celulares compactos: até 400px */
+    @media (max-width: 400px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .cabecalho-conteudo {
+        min-height: 68px;
+        gap: .75rem;
+      }
+
+      .marca {
+        gap: .65rem;
+      }
+
+      .marca-titulo {
+        font-size: 1.2rem;
+      }
+
+      .marca-subtitulo {
+        font-size: .62rem;
+        letter-spacing: .05em;
+      }
+
+      .hero {
+        padding: 2.25rem 0 2.5rem;
+      }
+
+      .hero-grade {
+        gap: 2rem;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 8.4vw, 2.15rem);
+        margin-bottom: 1rem;
+      }
+
+      .texto-destaque {
+        font-size: 1.04rem;
+      }
+
+      .hero-acoes .btn {
+        width: 100%;
+      }
+
+      .hero-metricas {
+        gap: .75rem;
+        margin-top: 1.75rem;
+      }
+
+      .metrica-valor {
+        font-size: 1.4rem;
+      }
+
+      .metrica-rotulo {
+        font-size: .76rem;
+      }
+
+      .hero-cartao {
+        padding: 1rem;
+      }
+
+      .hero-foto {
+        height: 210px;
+      }
+    }
+
+    /* Telas largas: a partir de 1280px */
+    @media (min-width: 1280px) {
+      :root {
+        --container-max: 1240px;
+      }
+
+      .container {
+        padding-inline: 2rem;
+      }
+
+      .cabecalho-conteudo {
+        min-height: 84px;
+      }
+
+      .nav-link {
+        padding-inline: 1.2rem;
+      }
+
+      .hero {
+        padding: 5rem 0;
+      }
+
+      .hero-grade {
+        gap: 4.5rem;
+      }
+
+      h1 {
+        font-size: 3.75rem;
+      }
+
+      .texto-destaque {
+        font-size: 1.2rem;
+      }
+
+      .hero-foto {
+        height: 320px;
+      }
+    }
+
+    /* ==== Primeira tela: regras de styles.css aplicadas ao que aparece sem rolar (320–1920px) ====
+       Ficam aqui para a página não "pular" quando o styles.css (assíncrono) terminar de carregar.
+       Valem os mesmos valores do arquivo externo; ao alterar uma regra, altere nos dois lugares. */
+
+    :root {
+      --on-brand: #ffffff;
+      --on-dark-soft: #d8cebe;
+      --on-dark-muted: #a89c8c;
+      --panel-dark: #221e1a;
+      --line-dark: #3a332d;
+      --field-border: #8a7d6c;
+      --focus: #161412;
+      --focus-on-dark: #c59b38;
+      --tint-brand: #f4e6e8;
+      --ok-bg: #e6f1ea;
+      --ok-text: #17352a;
+      --status-online: #5ca377;
+      --gold-soft: #e5c890;
+      --line-dark-strong: #5a5047;
+      --on-green-soft: #dfe9e2;
+      --danger: #b3261e;
+      --shadow-sm: 0 1px 2px rgba(22, 20, 18, .06), 0 1px 1px rgba(22, 20, 18, .04);
+      --shadow-md: 0 10px 28px -10px rgba(22, 20, 18, .28);
+      --ease: cubic-bezier(.2, .6, .2, 1);
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    html {
+      scroll-padding-top: 6.5rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-wrap: break-word;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      line-height: 1.2;
+      color: inherit;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      margin: 0 0 .85rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brand-primary);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--brand-primary);
+      text-underline-offset: .2em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: .86em;
+      background: var(--bg-muted);
+      padding: .12em .45em;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .chapeu {
+      max-width: 100%;
+    }
+
+    .is-hidden,
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .status-visita {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      line-height: 1.4;
+    }
+
+    .status-indicador {
+      position: relative;
+      flex: none;
+      width: .6rem;
+      height: .6rem;
+      border-radius: 50%;
+      background: var(--status-online);
+    }
+
+    .status-indicador::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: pulso 2.4s ease-out infinite;
+    }
+
+    .btn-acessibilidade {
+      min-width: 2.25rem;
+      min-height: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .marca-sigla {
+      transition: background-color .2s var(--ease);
+    }
+
+    .nav-link {
+      transition: background-color .2s var(--ease);
+    }
+
+    .btn-menu {
+      min-height: 44px;
+      padding: .5rem 1.1rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+
+    @media (max-width: 767.98px) {
+      .navegacao.is-open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: .75rem 1.25rem 1.25rem;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-md);
+      }
+
+      .navegacao.is-open .nav-list {
+        flex-direction: column;
+        gap: .25rem;
+      }
+
+      .navegacao.is-open .nav-link {
+        width: 100%;
+        border-radius: var(--radius-md);
+        font-size: 1.05rem;
+      }
+    }
+
+    .secao {
+      padding: 3.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .secao {
+        padding: 5rem 0;
+      }
+    }
+
+    .texto-claro-suave {
+      color: var(--on-dark-soft);
+    }
+
+    .cadastro-grade {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .cadastro-grade {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 3rem;
+      }
+    }
+
+    .cadastro-lateral {
+      padding: 2rem;
+      background: var(--brand-secondary);
+      color: var(--bg-page);
+      border-radius: var(--radius-lg);
+    }
+
+    .cadastro-lateral .chapeu {
+      color: var(--gold-soft);
+    }
+
+    .cadastro-lateral h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .cadastro-lateral .texto-claro-suave {
+      color: var(--on-green-soft);
+    }
+
+    .lista-beneficios {
+      display: grid;
+      gap: .9rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lista-beneficios li {
+      position: relative;
+      padding-left: 1.9rem;
+      line-height: 1.5;
+    }
+
+    .lista-beneficios li::before {
+      content: "✓";
+      content: "✓" / "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      margin-top: .1rem;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: #161412;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .cartao-formulario {
+      padding: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .cartao-formulario {
+        padding: 2.25rem;
+      }
+    }
+
+    .cartao-formulario h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .formulario-intro {
+      margin-bottom: 1.75rem;
+      font-size: .95rem;
+      color: var(--text-secondary);
+    }
+
+    .campo-grupo {
+      margin-bottom: 1.25rem;
+    }
+
+    .campo-rotulo {
+      display: block;
+      margin-bottom: .4rem;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .campo-entrada {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--field-border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+
+    .grupo-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.1rem;
+      background: var(--bg-muted);
+      border-radius: var(--radius-md);
+    }
+
+    .grupo-checkbox input[type="checkbox"] {
+      flex: none;
+      width: 1.4rem;
+      height: 1.4rem;
+      margin: .1rem 0 0;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+    }
+
+    .grupo-checkbox label {
+      font-size: .9rem;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .secao {
+        padding: 2.75rem 0;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 7vw, 1.7rem);
+      }
+
+      .cadastro-lateral,
+      .cartao-formulario {
+        padding: 1.25rem;
+      }
+
+      .grupo-checkbox {
+        gap: .7rem;
+        padding: .85rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      h2 {
+        font-size: 2.75rem;
+      }
+
+      .secao {
+        padding: 6rem 0;
+      }
+
+      .cadastro-grade {
+        gap: 4.5rem;
+      }
+    }
+
+    @keyframes pulso {
+      0% {
+        transform: scale(1);
+        opacity: .7;
+      }
+
+      100% {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+  </style>
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="styles.css">
+  </noscript>
+  <style>
+    /* Estilos só desta página (reaproveita as variáveis do site) */
+    .como-mais {
+      margin-top: 1.25rem;
+    }
+
+    .como-card p {
+      margin: .6rem 0 0;
+    }
+
+    .como-card h3 {
+      margin: .75rem 0 0;
+    }
+
+    .como-time h3 {
+      margin-top: 0;
+    }
+
+    .como-time p {
+      margin-bottom: 1rem;
+    }
+
+    .como-time .etiqueta {
+      margin-top: auto;
+    }
+
+    .como-link {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .como-card .como-link {
+      margin-top: 1.25rem;
+    }
+
+    .como-fala {
+      margin: 1rem 0 0;
+      padding-left: 1rem;
+      border-left: 4px solid var(--brand-accent);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .como-fala p {
+      margin: 0;
+    }
+
+    .como-card .como-autor {
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+
+    mark.preencher {
+      background: var(--brand-accent);
+      color: var(--text-primary);
+      padding: 0 .35rem;
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- [JS] Barra superior com controles de fonte e contraste -->
+  <div class="barra-topo" role="region" aria-label="Informações rápidas e acessibilidade">
+    <div class="container">
+      <span class="status-visita">
+        <span class="status-indicador" aria-hidden="true"></span>
+        Entrada gratuita • Av. Paulista, 37 (Metrô Brigadeiro)
+      </span>
+      <div class="controles-acessibilidade" role="group" aria-label="Controles de acessibilidade">
+        <button type="button" id="fonte-diminuir" class="btn-acessibilidade"
+          aria-label="A- Diminuir tamanho da fonte">A-</button>
+        <button type="button" id="fonte-aumentar" class="btn-acessibilidade"
+          aria-label="A+ Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="alto-contraste" class="btn-acessibilidade" aria-pressed="false">Contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="marca">
+        <span class="marca-sigla" aria-hidden="true">CR</span>
+        <span class="marca-texto">
+          <span class="marca-titulo">Casa das Rosas</span>
+          <span class="marca-subtitulo">Espaço Haroldo de Campos</span>
+        </span>
+      </a>
+
+      <!-- [JS] Botão que abre/fecha o menu no celular -->
+      <button type="button" class="btn-menu" aria-expanded="false" aria-controls="navegacao-principal">
+        Menu
+      </button>
+
+      <nav id="navegacao-principal" class="navegacao" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">O Museu</a></li>
+          <li><a href="exposicoes.html" class="nav-link">Exposições</a></li>
+          <li><a href="cadastro.html" class="nav-link">Receba Novidades</a></li>
+          <li><a href="pagina.html" class="nav-link" aria-current="page">Como fizemos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero">
+      <div class="container">
+        <span class="chapeu">Projeto Integrador • Versão 2.0</span>
+        <h1>Como <em>fizemos</em> este site</h1>
+        <p class="texto-destaque">
+          Do primeiro contato com a Casa das Rosas até as telas que resolvem cada problema. Esta página resume o
+          processo para quem visita o site, sem precisar ler o documento do projeto.
+        </p>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-cliente">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="chapeu">1 • Cliente e problema</span>
+            <h2 id="titulo-cliente">Quem é o cliente e qual problema ele tinha</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card como-card">
+            <span class="etiqueta">O cliente</span>
+            <h3>Casa das Rosas</h3>
+            <p>Museu-casa dedicado à poesia e à literatura, na Avenida Paulista, num casarão de 1935. O acervo central
+              é a biblioteca e os documentos do poeta Haroldo de Campos, e a entrada é gratuita.</p>
+            <p>O público de hoje são estudantes, escritores, pesquisadores e turistas. O museu quer atrair jovens de 15
+              a 25 anos, escolas e pessoas de fora de São Paulo.</p>
+            <p><strong>Cliente fictício:</strong> a pessoa entrevistada foi inspirada em uma pessoa real, mas as
+              perguntas da conversa são fictícias.</p>
+          </article>
+          <article class="card como-card">
+            <span class="etiqueta">O problema original</span>
+            <h3>Acervo e história com pouca vida online</h3>
+            <p>O site servia para divulgar a programação e captar inscrições, mas, nas palavras do cliente, “a parte
+              de memória ainda é fraca”.</p>
+            <p>O conteúdo estava espalhado: gravações de saraus nas redes sociais, digitalizações em arquivos internos
+              e quase nada das exposições passadas. A busca era básica e achar a programação certa era difícil,
+              sobretudo no celular.</p>
+            <p>A dor que o cliente escolheu resolver: “dar mais vida ao acervo e à história do museu online”.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-alternativa" aria-labelledby="titulo-entrevista">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="chapeu">2 • A entrevista</span>
+            <h2 id="titulo-entrevista">Como a conversa com o cliente foi feita</h2>
+            <p class="texto-destaque mb-0">O roteiro foi dividido em blocos: o museu e o público, o site hoje, as
+              inscrições, o acervo, as queixas e a proposta da linha do tempo.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card como-card">
+            <span class="etiqueta">Quando</span>
+            <p>04/11/2026, em uma conversa fictícia.</p>
+          </article>
+          <article class="card como-card">
+            <span class="etiqueta">Por qual meio</span>
+            <p>Por mensagens no WhatsApp, com perguntas e respostas registradas por escrito.</p>
+          </article>
+          <article class="card como-card">
+            <span class="etiqueta">Quem conduziu</span>
+            <p>Felipe Sanches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-frases">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="chapeu">3 • O que o cliente disse</span>
+            <h2 id="titulo-frases">Duas frases que <em>mudaram o projeto</em></h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card como-card">
+            <span class="etiqueta">Fala 1 • Linha do tempo</span>
+            <blockquote class="como-fala">
+              <p>“Contar isso em sequência ajudaria quem nunca ouviu falar de nós.”</p>
+            </blockquote>
+            <p class="como-autor">Cliente, ao ouvir a proposta de uma linha do tempo.</p>
+            <p><strong>O que mudou:</strong> criamos a linha do tempo, que mostra a história do museu e das obras em
+              ordem de data.</p>
+          </article>
+          <article class="card como-card">
+            <span class="etiqueta">Fala 2 • Celular</span>
+            <blockquote class="como-fala">
+              <p>“Celular, com folga. Quem está na Paulista consulta na hora.”</p>
+            </blockquote>
+            <p class="como-autor">Cliente, ao responder em que aparelho o público acessa o site.</p>
+            <p><strong>O que mudou:</strong> passamos a pensar o site primeiro para o celular. Ele é testado a 400 px e,
+              no toque, as informações da linha do tempo ficam sempre visíveis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-alternativa" aria-labelledby="titulo-requisitos">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="chapeu">4 • Requisitos principais</span>
+            <h2 id="titulo-requisitos">Do requisito até a tela</h2>
+            <p class="texto-destaque mb-0">Cada requisito nasceu de uma fala do cliente e tem um link direto para a
+              tela que o atende.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card como-card">
+            <span class="etiqueta">RF02 • Prioridade alta</span>
+            <h3>Linha do tempo das obras</h3>
+            <p><strong>Frase do cliente:</strong> “Contar isso em sequência ajudaria quem nunca ouviu falar de nós.”</p>
+            <p><strong>Como foi atendido:</strong> as obras aparecem em ordem de data, agrupadas por ano, e cada marco
+              abre uma ficha com imagem, texto e direitos de uso.</p>
+            <p><strong>Teste de aceite:</strong> uma obra nova no fim do <code>dados.js</code> entra na linha do tempo
+              na posição da sua data.</p>
+            <a class="btn btn-primary como-link" href="exposicoes.html#linha-tempo-obras">Ver a linha do tempo</a>
+          </article>
+
+          <article class="card como-card">
+            <span class="etiqueta">RNF01 • Prioridade alta</span>
+            <h3>Site pensado para celular</h3>
+            <p><strong>Frase do cliente:</strong> “Celular, com folga. Quem está na Paulista consulta na hora.”</p>
+            <p><strong>Como foi atendido:</strong> menu que abre e fecha no celular, controles de fonte e contraste no
+              topo e nenhuma rolagem lateral a 400 px nem a 1280 px.</p>
+            <p><strong>Teste de aceite:</strong> abrir as páginas a 400 px e a 1280 px, sem rolagem lateral e sem erro
+              no console.</p>
+            <a class="btn btn-primary como-link" href="index.html#navegacao-principal">Ver o menu no celular</a>
+          </article>
+
+          <article class="card como-card">
+            <span class="etiqueta">RNF07 • Prioridade alta</span>
+            <h3>Cards que se adaptam à tela</h3>
+            <p><strong>Frase do cliente:</strong> a maior queixa do público é “achar a programação certa, sobretudo no
+              celular”.</p>
+            <p><strong>Como foi atendido:</strong> os cards das obras passam de várias colunas para uma só em telas
+              estreitas, com busca e filtros para chegar rápido à atividade procurada.</p>
+            <p><strong>Teste de aceite:</strong> a 400 px os cards ficam em uma coluna; a 1280 px aparecem em grade.</p>
+            <a class="btn btn-primary como-link" href="exposicoes.html#grade-obras">Ver os cards das obras</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-time">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="chapeu">5 • O time</span>
+            <h2 id="titulo-time">Quem fez o quê</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card como-card como-time">
+            <h3>Felipe Sanches</h3>
+            <p>JavaScript: script.js com os cards gerados a partir do dados.js, busca, filtros, ficha da obra, mapa,
+              áudio-guia, linha do tempo por data e cadastro de visitantes (dadoscl.js). Também conduziu a entrevista.
+            </p>
+            <span class="etiqueta">Integrante • JavaScript</span>
+          </article>
+          <article class="card como-card como-time">
+            <h3>Oliver Kayano</h3>
+            <p>CSS: variáveis de cores e medidas, responsividade a 400 px e 1280 px sem rolagem lateral, CSS crítico
+              dentro das páginas para a primeira tela carregar rápido e acessibilidade (contraste e estados).</p>
+            <span class="etiqueta">Integrante • CSS</span>
+          </article>
+          <article class="card como-card como-time">
+            <h3>Wesley Ricardo dos Santos</h3>
+            <p>HTML: as três páginas com tags semânticas, &lt;template&gt; e atributos data-* documentados no
+              integracao.md, mapa interativo em SVG do casarão e do jardim e formulário preparado para a LGPD.</p>
+            <span class="etiqueta">Integrante • HTML</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grade">
+        <div>
+          <h2>Casa das Rosas</h2>
+          <p>Espaço Haroldo de Campos de Poesia e Literatura. Museu-casa dedicado à memória literária e à fruição
+            cultural gratuita na Avenida Paulista.</p>
+        </div>
+        <div>
+          <h3>Visitação e Contato</h3>
+          <p>Av. Paulista, 37 — Bela Vista, São Paulo/SP<br>CEP 01311-902 • Metrô Brigadeiro</p>
+          <p>Tel.: +55 (11) 3285-6986<br>E-mail: <a
+              href="mailto:contato@casadasrosas.org.br">contato@casadasrosas.org.br</a></p>
+        </div>
+        <div>
+          <h3>Navegação</h3>
+          <ul class="rodape-links">
+            <li><a href="index.html">O Museu e Linha do Tempo</a></li>
+            <li><a href="exposicoes.html">Exposições e Obras</a></li>
+            <li><a href="cadastro.html">Cadastro de Visitantes</a></li>
+            <li><a href="pagina.html">Como fizemos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <span>Projeto Integrador — Museu Casa das Rosas</span>
+        <span>Felipe Sanches de Moura, Oliver Yoshio Kayano, Wesley Ricardo dos Santos</span>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
